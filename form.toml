@@ -1,0 +1,867 @@
+# What can be decided for pages. The layout is described in cds/docs/LAYOUT.md.
+contract = 1
+category = "page"
+shape = "fields"
+about = "How a page is laid out: essence, frame, grid, hierarchy, running furniture, text flow, print edges."
+
+[[group]]
+id = "essence"
+about = "What makes this page design recognisable at a glance; enough on its own to start or mix an entry."
+
+[[group]]
+id = "frame"
+about = "Visual look, sheet size, orientation, facing behaviour, and whitespace margins."
+
+[[group]]
+id = "grid"
+about = "Structural skeleton, columns, measure, marginalia track, and baseline locking."
+
+[[group]]
+id = "hierarchy"
+about = "Page types, section openings, heading placement, floats, and notes."
+
+[[group]]
+id = "running"
+about = "Running headers, footers, and page numbers."
+
+[[group]]
+id = "flow"
+about = "Paragraph setting, hyphenation, and pagination breaks."
+
+[[group]]
+id = "print"
+about = "Physical binding allowance, bleed, and letter fold marks."
+
+# --- essence ---
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few adjectives that capture the page's feel and visual weight at a glance, strongest first (for example, austere, airy, asymmetric, editorial)."
+type = "list"
+identity = true
+check = "model"
+source = ["nng-hierarchy", "wiki-whitespace", "figure-ground", "tschichold"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one structural trait by which a reader would recognise this page design among a hundred."
+type = "text"
+identity = true
+check = "person"
+source = ["nng-hierarchy", "tschichold"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "What this page design must never allow or become (used as a review/check veto; state the positive alternative in character or words.md since generative models handle negation poorly)."
+type = "list"
+identity = true
+check = "model"
+source = ["nng-hierarchy", "wiki-whitespace", "claude-prompting", "gemini-image-prompting", "flux2-prompting"]
+
+# --- frame ---
+
+[[field]]
+id = "look"
+group = "frame"
+about = "Visual look (cdsl) supplying colour roles, typefaces, type scale, and spacing tokens when no style sets one."
+type = "ref"
+category = "look"
+identity = true
+check = "model"
+
+[[field]]
+id = "format"
+group = "frame"
+about = "Standard page format / paper size (ISO 216, North American, OOXML w:pgSz), custom dimensions, or continuous unpaginated flow."
+type = "choice"
+open = true
+identity = true
+check = "code"
+source = ["css-page-3", "typst-page", "tschichold", "odf-1-3", "ooxml-pagesize", "openai-image-prompting"]
+values = [
+  { id = "a4", about = "ISO A4, 210 by 297 mm" },
+  { id = "a5", about = "ISO A5, 148 by 210 mm" },
+  { id = "a3", about = "ISO A3, 297 by 420 mm" },
+  { id = "b5", about = "ISO B5, 176 by 250 mm" },
+  { id = "letter", about = "US Letter, 215.9 by 279.4 mm" },
+  { id = "legal", about = "US Legal, 215.9 by 355.6 mm" },
+  { id = "trade-6x9", about = "Trade book 6 by 9 inches, 152.4 by 228.6 mm" },
+  { id = "custom", about = "explicit trimmed width and height" },
+  { id = "continuous", about = "unpaginated vertical flow with fixed width and no fixed page height" },
+]
+
+[[field]]
+id = "width"
+group = "frame"
+about = "Final trimmed page width in millimetres; required when format is custom or continuous, or to override a named format."
+type = "number"
+unit = "mm"
+min = 1
+identity = false
+check = "code"
+source = ["css-page-3", "typst-page", "odf-1-3", "ooxml-pagesize"]
+
+[[field]]
+id = "height"
+group = "frame"
+about = "Final trimmed page height in millimetres; required when format is custom, or to override a named format. Omit when format is continuous."
+type = "number"
+unit = "mm"
+min = 1
+identity = false
+check = "code"
+source = ["css-page-3", "typst-page", "odf-1-3", "ooxml-pagesize"]
+
+[[field]]
+id = "orientation"
+group = "frame"
+about = "Aspect of the page. Values portrait and landscape rotate named format presets; square requires format = \"custom\" with width equal to height. When explicit width and height are given, they must match orientation."
+type = "choice"
+identity = true
+check = "code"
+source = ["css-page-3", "typst-page", "odf-1-3", "ooxml-pagesize", "openai-image-prompting"]
+values = [
+  { id = "portrait", about = "taller than wide" },
+  { id = "landscape", about = "wider than tall" },
+  { id = "square", about = "equal width and height" },
+]
+
+[[field]]
+id = "sides"
+group = "frame"
+about = "Whether pages stand singly or pair into left (verso) and right (recto) spreads with mirrored inner and outer margins (ODF mirrored, LaTeX twoside)."
+type = "choice"
+identity = false
+check = "code"
+source = ["css-page-3", "dpub-latinreq", "typst-page", "latex-geometry", "canons", "odf-1-3"]
+values = [
+  { id = "single", about = "one-sided or uniform pages; left and right margins stay fixed" },
+  { id = "facing", about = "two-sided spreads; inner and outer margins mirror across verso and recto" },
+]
+
+[[field]]
+id = "margin-top"
+group = "frame"
+about = "Distance from the top trim edge to the top of the printable area, shaping the upper whitespace frame."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["css-page-3", "typst-page", "butterick-margins", "canons", "tschichold", "wiki-whitespace", "figure-ground", "odf-1-3", "ooxml-pagemargin"]
+
+[[field]]
+id = "margin-bottom"
+group = "frame"
+about = "Distance from the bottom trim edge to the bottom of the printable area, shaping the lower whitespace frame."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["css-page-3", "typst-page", "butterick-margins", "canons", "tschichold", "wiki-whitespace", "figure-ground", "odf-1-3", "ooxml-pagemargin"]
+
+[[field]]
+id = "margin-inner"
+group = "frame"
+about = "Spine-side margin on facing pages, or left margin on single pages, excluding binding-offset and any margin-column."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["css-page-3", "dpub-latinreq", "typst-page", "butterick-margins", "canons", "tschichold", "odf-1-3", "ooxml-pagemargin"]
+
+[[field]]
+id = "margin-outer"
+group = "frame"
+about = "Fore-edge margin on facing pages, or right margin on single pages, excluding any margin-column."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["css-page-3", "dpub-latinreq", "typst-page", "butterick-margins", "canons", "tschichold", "odf-1-3", "ooxml-pagemargin"]
+
+# --- grid ---
+
+[[field]]
+id = "grid-kind"
+group = "grid"
+about = "Structural skeleton organizing the page area, visible even under a squint test."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["grid-types", "nng-hierarchy", "openai-image-prompting"]
+values = [
+  { id = "manuscript", about = "single continuous text block, typical of books and essays" },
+  { id = "column", about = "vertical columns for flowing prose, articles, or reference lists" },
+  { id = "modular", about = "columns crossed by horizontal flowlines, for mixed prose, tables, and figures" },
+  { id = "hierarchical", about = "zones placed by role and priority, typical of letters and forms" },
+]
+
+[[field]]
+id = "columns"
+group = "grid"
+about = "Number of primary body columns inside the body text area."
+type = "number"
+min = 1
+identity = false
+check = "code"
+source = ["css-multicol-1", "typst-page", "butterick-columns", "odf-1-3", "ooxml-columns"]
+
+[[field]]
+id = "column-gap"
+group = "grid"
+about = "Horizontal alley between adjacent body columns when columns is greater than 1."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["css-multicol-1", "typst-columns", "odf-1-3", "ooxml-columns"]
+
+[[field]]
+id = "column-rule"
+group = "grid"
+about = "Vertical dividing rule drawn in the middle of the column gap."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["css-multicol-1", "odf-1-3", "ooxml-columns"]
+values = [
+  { id = "none", about = "open gap only" },
+  { id = "hairline", about = "thin vertical rule centred in the gap" },
+  { id = "double", about = "double vertical rule centred in the gap" },
+]
+
+[[field]]
+id = "measure"
+group = "grid"
+about = "Target line length (measure) for body text in a column, counted including spaces."
+type = "range"
+unit = "characters"
+min = 1
+identity = false
+check = "code"
+source = ["butterick-measure", "dpub-latinreq"]
+
+[[field]]
+id = "margin-column"
+group = "grid"
+about = "Dedicated narrow track carved inside the printable area (subtracted from body column width, leaving margin-inner and margin-outer intact) for sidenotes, marginalia, or side-heads."
+type = "choice"
+identity = true
+check = "model"
+source = ["latex-geometry", "tufte-css", "latex-layout", "xsl-fo"]
+values = [
+  { id = "none", about = "no reserved side track; body columns use the full printable width" },
+  { id = "outer", about = "track on the outer side of the printable area on each page or spread" },
+  { id = "left", about = "fixed track on the left side of the printable area" },
+  { id = "right", about = "fixed track on the right side of the printable area" },
+]
+
+[[field]]
+id = "margin-column-width"
+group = "grid"
+about = "Width of the reserved marginalia or side-head track subtracted from the printable area alongside margin-column-gap when margin-column is not none."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["latex-geometry", "tufte-css"]
+
+[[field]]
+id = "margin-column-gap"
+group = "grid"
+about = "Horizontal separation between the body columns and the margin-column track (marginparsep) when margin-column is not none."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["latex-geometry", "tufte-css"]
+
+[[field]]
+id = "baseline-grid"
+group = "grid"
+about = "Whether text baselines lock to a shared horizontal grid across columns and facing pages."
+type = "choice"
+identity = false
+check = "code"
+source = ["dpub-latinreq", "butterick-columns"]
+values = [
+  { id = "locked", about = "body lines and vertical gaps snap to multiples of body line height" },
+  { id = "free", about = "natural vertical flow without cross-column baseline locking" },
+]
+
+# --- hierarchy ---
+
+[[field]]
+id = "page-types"
+group = "hierarchy"
+about = "Distinct page templates (named pages) used by the layout."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["css-page-3", "dpub-latinreq", "odf-1-3", "xsl-fo"]
+values = [
+  { id = "cover", about = "full cover without running headers or folios" },
+  { id = "title", about = "half-title or title page" },
+  { id = "front-matter", about = "table of contents, preface, or legal front matter" },
+  { id = "opener", about = "chapter or major section start page, usually with sinkage and suppressed header" },
+  { id = "body", about = "standard running pages" },
+  { id = "first-page", about = "distinct page 1 for letters, memos, or articles (letterhead zone or spanning title)" },
+  { id = "appendix", about = "back matter, notes, or index" },
+  { id = "blank", about = "intentional blank verso before a recto opener, with no furniture" },
+]
+
+[[field]]
+id = "section-start"
+group = "hierarchy"
+about = "Where a chapter or major division begins."
+type = "choice"
+identity = false
+check = "code"
+source = ["css-break-3", "dpub-latinreq"]
+values = [
+  { id = "recto", about = "always start on a right-hand (odd) page" },
+  { id = "verso", about = "always start on a left-hand (even) page, as for full-spread openings" },
+  { id = "new-page", about = "always start on the next page, odd or even" },
+  { id = "inline", about = "flow directly after the previous section with vertical space" },
+]
+
+[[field]]
+id = "opener-sinkage"
+group = "hierarchy"
+about = "Extra vertical drop from margin-top down to the title or opening block on an opener or first-page."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["printwiki-sinkage", "latex-layout"]
+
+[[field]]
+id = "heading-placement"
+group = "hierarchy"
+about = "Spatial placement of section headings relative to body prose."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["grid-types", "printwiki-run-in", "latex-titlesec"]
+values = [
+  { id = "inline-block", about = "stacked inside the body column above its text" },
+  { id = "hangline", about = "aligned to a fixed horizontal hangline across pages" },
+  { id = "margin-side", about = "placed in the side margin track beside the opening lines" },
+  { id = "run-in", about = "inline at the start of the opening paragraph" },
+]
+
+[[field]]
+id = "float-width"
+group = "hierarchy"
+about = "How wide tables, figures, and callouts may span across the page."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["css-multicol-1", "dpub-latinreq", "tufte-css"]
+values = [
+  { id = "column", about = "constrained to one body column" },
+  { id = "span-all", about = "may span across all body columns inside the body text area" },
+  { id = "outer-margin", about = "may extend across body columns and the margin-column track or outer margin" },
+  { id = "full-bleed", about = "may extend all the way to the trimmed edge and into the bleed area" },
+  { id = "spread", about = "may span across the inner gutter across both pages of a facing spread" },
+]
+
+[[field]]
+id = "notes-placement"
+group = "hierarchy"
+about = "Where notes sit in the layout."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["wiki-notes", "tufte-css", "dpub-latinreq", "doclaynet"]
+values = [
+  { id = "none", about = "no dedicated note region" },
+  { id = "footnote", about = "at the foot of the page above the footer" },
+  { id = "sidenote", about = "in the marginalia track beside the reference" },
+  { id = "endnote", about = "collected at the end of a chapter or document" },
+]
+
+# --- running ---
+
+[[field]]
+id = "header-place"
+group = "running"
+about = "Where running header material sits in the top margin (CSS @top-* boxes, XSL-FO region-before, DocLayNet Page-header)."
+type = "choice"
+open = true
+identity = true
+check = "code"
+source = ["css-page-3", "dpub-latinreq", "typst-page", "xsl-fo", "doclaynet"]
+values = [
+  { id = "none", about = "no running header" },
+  { id = "outer", about = "outer edge on facing pages, or right edge on single pages" },
+  { id = "inner", about = "inner edge on facing pages, or left edge on single pages" },
+  { id = "centre", about = "centred above the printable area" },
+  { id = "split", about = "paired inner and outer corners (left and right on single pages)" },
+  { id = "full-width", about = "spans the full width of the printable area" },
+]
+
+[[field]]
+id = "header-content"
+group = "running"
+about = "Information carried in the running header; leave empty when header-place is none."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["dpub-latinreq", "css-page-3"]
+values = [
+  { id = "document-title", about = "title of the work" },
+  { id = "chapter-title", about = "current chapter or part title" },
+  { id = "section-title", about = "current section heading" },
+  { id = "author", about = "author name" },
+  { id = "date", about = "issue or document date" },
+  { id = "page-number", about = "folio / page counter (formatted by page-numbering)" },
+  { id = "reference", about = "document code, version, or recipient reference" },
+]
+
+[[field]]
+id = "header-rule"
+group = "running"
+about = "Horizontal dividing line between the running header and the printable area."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["overleaf-headers"]
+values = [
+  { id = "none", about = "open whitespace" },
+  { id = "hairline", about = "thin horizontal rule" },
+  { id = "double", about = "double horizontal rule" },
+]
+
+[[field]]
+id = "footer-place"
+group = "running"
+about = "Where running footer material sits in the bottom margin (CSS @bottom-* boxes, XSL-FO region-after, DocLayNet Page-footer)."
+type = "choice"
+open = true
+identity = true
+check = "code"
+source = ["css-page-3", "dpub-latinreq", "typst-page", "xsl-fo", "doclaynet"]
+values = [
+  { id = "none", about = "no running footer" },
+  { id = "outer", about = "outer edge on facing pages, or right edge on single pages" },
+  { id = "inner", about = "inner edge on facing pages, or left edge on single pages" },
+  { id = "centre", about = "centred below the printable area" },
+  { id = "split", about = "paired inner and outer corners (left and right on single pages)" },
+  { id = "full-width", about = "spans the full width of the printable area" },
+]
+
+[[field]]
+id = "footer-content"
+group = "running"
+about = "Information carried in the running footer; leave empty when footer-place is none."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["dpub-latinreq", "css-page-3"]
+values = [
+  { id = "page-number", about = "folio / page counter (formatted by page-numbering)" },
+  { id = "document-title", about = "title of the work" },
+  { id = "section-title", about = "current section heading" },
+  { id = "copyright", about = "copyright or imprint line" },
+  { id = "date", about = "issue or document date" },
+  { id = "contact", about = "sender, address, or legal imprint block" },
+  { id = "reference", about = "document code or version" },
+]
+
+[[field]]
+id = "footer-rule"
+group = "running"
+about = "Horizontal dividing line between the printable area and the running footer."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["overleaf-headers"]
+values = [
+  { id = "none", about = "open whitespace" },
+  { id = "hairline", about = "thin horizontal rule" },
+  { id = "double", about = "double horizontal rule" },
+]
+
+[[field]]
+id = "page-numbering"
+group = "running"
+about = "Format of body page numbers (folio format; ODF num-format, Typst numbering) wherever page-number appears in header-content or footer-content; leave unset (or list in clear in a sublevel) when page-number is omitted."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["typst-page", "css-page-3", "odf-1-3"]
+values = [
+  { id = "arabic", about = "1, 2, 3" },
+  { id = "roman-lower", about = "i, ii, iii" },
+  { id = "page-of-total", about = "1 / 12 or 1 of 12" },
+]
+
+# --- flow ---
+
+[[field]]
+id = "text-alignment"
+group = "flow"
+about = "Horizontal alignment of body prose inside a column; shapes the quiet symmetry or ragged edge of the text block."
+type = "choice"
+open = true
+identity = true
+check = "code"
+source = ["dpub-latinreq", "typst-par"]
+values = [
+  { id = "left", about = "flush left, ragged right" },
+  { id = "justify", about = "flush left and right" },
+  { id = "centre", about = "centred lines, as in broadsides or poetry" },
+  { id = "right", about = "flush right, ragged left" },
+]
+
+[[field]]
+id = "paragraph-signal"
+group = "flow"
+about = "How the start of a new body paragraph is marked."
+type = "choice"
+open = true
+identity = true
+check = "code"
+source = ["butterick-indent", "butterick-space", "typst-par"]
+values = [
+  { id = "indent", about = "first-line indent with zero vertical gap between paragraphs" },
+  { id = "space", about = "vertical gap between paragraphs with flush first lines" },
+  { id = "both", about = "first-line indent combined with a vertical gap between paragraphs" },
+]
+
+[[field]]
+id = "indent-size"
+group = "flow"
+about = "First-line indent width when paragraph-signal is indent or both."
+type = "number"
+unit = "em"
+min = 0
+identity = false
+check = "code"
+source = ["butterick-indent", "typst-par"]
+
+[[field]]
+id = "paragraph-gap"
+group = "flow"
+about = "Vertical space between paragraphs as a multiple of body line height when paragraph-signal is space or both."
+type = "number"
+unit = "lines"
+min = 0
+identity = false
+check = "code"
+source = ["butterick-columns", "butterick-space", "typst-par"]
+
+[[field]]
+id = "hyphenation"
+group = "flow"
+about = "Whether words may break with a hyphen at line endings."
+type = "choice"
+identity = false
+check = "code"
+source = ["dpub-latinreq"]
+values = [
+  { id = "auto", about = "hyphenate automatically at line ends" },
+  { id = "no-across-page", about = "hyphenate within a page, never across a page turn" },
+  { id = "none", about = "never hyphenate words" },
+]
+
+[[field]]
+id = "bottom-edge"
+group = "flow"
+about = "Whether consecutive or facing pages end on the same bottom baseline or break cleanly."
+type = "choice"
+identity = false
+check = "code"
+source = ["dpub-latinreq"]
+values = [
+  { id = "flush", about = "bottom lines align across facing pages" },
+  { id = "ragged", about = "pages break before widows or orphan headings without stretching vertical spacing" },
+]
+
+# --- print ---
+
+[[field]]
+id = "binding-offset"
+group = "print"
+about = "Extra allowance added to margin-inner to compensate for physical binding loss (bindingoffset; OOXML gutter)."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["butterick-margins", "latex-geometry", "ooxml-pagemargin"]
+
+[[field]]
+id = "bleed"
+group = "print"
+about = "Extent beyond the trimmed page box to which full-bleed backgrounds or rules extend."
+type = "number"
+unit = "mm"
+min = 0
+identity = false
+check = "code"
+source = ["css-page-3", "typst-page"]
+
+[[field]]
+id = "fold-marks"
+group = "print"
+about = "Folding and hole-punch marks placed on the left edge (front/recto face for two-sided correspondence)."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["din-5008"]
+values = [
+  { id = "none", about = "no fold marks" },
+  { id = "din-5008-a", about = "DIN 5008 Form A fold and punch marks (higher address field)" },
+  { id = "din-5008-b", about = "DIN 5008 Form B fold and punch marks (lower address field)" },
+  { id = "trifold", about = "equal three-panel letter fold marks" },
+  { id = "bifold", about = "centre half-fold mark" },
+]
+
+# --- sources ---
+
+[[source]]
+id = "css-page-3"
+title = "CSS Paged Media Module Level 3"
+url = "https://www.w3.org/TR/css-page-3/"
+about = "Page box vs margin area, size and orientation, :left/:right/:first/:blank and named pages, page-margin boxes, and bleed."
+
+[[source]]
+id = "dpub-latinreq"
+title = "Requirements for Latin Text Layout and Pagination"
+url = "https://www.w3.org/TR/dpub-latinreq/"
+about = "Recto/verso facing-page alignment, measure, baseline grids, running heads/footers, footnotes (§13), table widths (§11.2), and recto/verso hyphenation (§5.5)."
+
+[[source]]
+id = "css-multicol-1"
+title = "CSS Multi-column Layout Module Level 1"
+url = "https://www.w3.org/TR/css-multicol-1/"
+about = "Column count, column gap, column rule, and column span."
+
+[[source]]
+id = "css-break-3"
+title = "CSS Fragmentation Module Level 3"
+url = "https://www.w3.org/TR/css-break-3/"
+about = "Forced breaks before, after, or inside boxes across pages."
+
+[[source]]
+id = "butterick-margins"
+title = "Page margins | Butterick's Practical Typography"
+url = "https://practicaltypography.com/page-margins.html"
+about = "Margins as the primary control on line length, and extra gutter margin on inner binding edges."
+
+[[source]]
+id = "butterick-measure"
+title = "Line length | Butterick's Practical Typography"
+url = "https://practicaltypography.com/line-length.html"
+about = "Measure expressed in characters per line (45-90 for single-column prose)."
+
+[[source]]
+id = "butterick-columns"
+title = "Columns | Butterick's Practical Typography"
+url = "https://practicaltypography.com/columns.html"
+about = "Multi-column line length and aligning baselines across columns via whole-line paragraph spacing."
+
+[[source]]
+id = "butterick-indent"
+title = "First-line indents | Butterick's Practical Typography"
+url = "https://practicaltypography.com/first-line-indents.html"
+about = "First-line indent proportions and pairing indents with paragraph spacing."
+
+[[source]]
+id = "butterick-space"
+title = "Space between paragraphs | Butterick's Practical Typography"
+url = "https://practicaltypography.com/space-between-paragraphs.html"
+about = "Space between paragraphs as the alternative to first-line indents."
+
+[[source]]
+id = "canons"
+title = "Canons of page construction (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/Canons_of_page_construction"
+about = "Classical book page proportions, type area, and asymmetric recto/verso spread margins (Tschichold, Van de Graaf)."
+
+[[source]]
+id = "tschichold"
+title = "Jan Tschichold (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/Jan_Tschichold"
+about = "Classical book canon (margin proportions 1:1:2:3) vs modernist asymmetrical design and standardised paper sizes."
+
+[[source]]
+id = "nng-hierarchy"
+title = "Visual Hierarchy in UX: Definition - Nielsen Norman Group"
+url = "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+about = "Visual hierarchy, grouping, and the squint test for judging page structure before reading."
+
+[[source]]
+id = "wiki-whitespace"
+title = "White space (visual arts) (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/White_space_(visual_arts)"
+about = "Unmarked page margins and gutters as active visual structure."
+
+[[source]]
+id = "figure-ground"
+title = "Figure-ground (perception) (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/Figure%E2%80%93ground_(perception)"
+about = "Gestalt figure-ground grouping applied to printed black text against white paper."
+
+[[source]]
+id = "grid-types"
+title = "4 Types of Grids And When Each Works Best - Vanseo Design"
+url = "https://vanseodesign.com/web-design/grid-types/"
+about = "The four grid types (manuscript, column, modular, hierarchical), column gutters, hanglines, and flowlines."
+
+[[source]]
+id = "typst-page"
+title = "Page - Typst Documentation"
+url = "https://typst.app/docs/reference/layout/page/"
+about = "Programmatic page controls: paper, width, height, flipped, margin, bleed, binding side, columns, numbering, header, footer."
+
+[[source]]
+id = "typst-columns"
+title = "Columns - Typst Documentation"
+url = "https://typst.app/docs/reference/layout/columns/"
+about = "Column gutter and container column layout."
+
+[[source]]
+id = "typst-par"
+title = "Paragraph - Typst Documentation"
+url = "https://typst.app/docs/reference/model/par/"
+about = "Paragraph layout controls: justify, spacing, first-line-indent, hanging-indent."
+
+[[source]]
+id = "latex-layout"
+title = "LaTeX/Page Layout (Wikibooks)"
+url = "https://en.wikibooks.org/wiki/LaTeX/Page_Layout"
+about = "Two-sided mirrored margins, marginpar margin notes, and chapter top space."
+
+[[source]]
+id = "latex-geometry"
+title = "The geometry package (CTAN / texdoc)"
+url = "https://texdoc.org/serve/geometry/0"
+about = "Exact page geometry parameters: twoside, bindingoffset, marginparwidth, and marginparsep."
+
+[[source]]
+id = "latex-titlesec"
+title = "The titlesec and titletoc Packages (CTAN / texdoc)"
+url = "https://texdoc.org/serve/titlesec/0"
+about = "Heading placement shapes including leftmargin, rightmargin, hang, display, and runin."
+
+[[source]]
+id = "overleaf-headers"
+title = "Headers and footers - Overleaf"
+url = "https://www.overleaf.com/learn/latex/Headers_and_footers"
+about = "Two-sided running headers/footers and headrule/footrule dividers."
+
+[[source]]
+id = "printwiki-sinkage"
+title = "Sinkage - PrintWiki"
+url = "https://printwiki.org/Sinkage"
+about = "Additional whitespace above chapter, part, or section titles on opening pages."
+
+[[source]]
+id = "printwiki-run-in"
+title = "Run-In - PrintWiki"
+url = "https://printwiki.org/Run-In"
+about = "Head set inline on the same line as the opening text."
+
+[[source]]
+id = "tufte-css"
+title = "Tufte CSS"
+url = "https://edwardtufte.github.io/tufte-css/"
+about = "Margin-column layout with sidenotes, margin notes, and full-width figures extending into the margin track."
+
+[[source]]
+id = "wiki-notes"
+title = "Note (typography) (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/Note_(typography)"
+about = "Distinction between footnotes, endnotes, and sidenotes."
+
+[[source]]
+id = "din-5008"
+title = "DIN 5008 (Wikipedia, German)"
+url = "https://de.wikipedia.org/wiki/DIN_5008"
+about = "Standardized business letter layout (Form A and Form B), address zones, and envelope fold marks (Faltmarken)."
+
+[[source]]
+id = "odf-1-3"
+title = "OpenDocument Version 1.3 Part 3: OpenDocument Schema (OASIS)"
+url = "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html"
+about = "Page-layout properties: page-width, page-height, print-orientation, page-usage (mirrored), num-format, columns, and column-sep."
+
+[[source]]
+id = "ooxml-pagesize"
+title = "PageSize Class (OOXML WordprocessingML / Microsoft Learn)"
+url = "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.pagesize?view=openxml-3.0.1"
+about = "WordprocessingML w:pgSz page width, height, and orientation."
+
+[[source]]
+id = "ooxml-pagemargin"
+title = "PageMargin Class (OOXML WordprocessingML / Microsoft Learn)"
+url = "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.pagemargin?view=openxml-3.0.1"
+about = "WordprocessingML w:pgMar top, bottom, left, right, header, footer, and binding gutter margins."
+
+[[source]]
+id = "ooxml-columns"
+title = "Columns Class (OOXML WordprocessingML / Microsoft Learn)"
+url = "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.columns?view=openxml-3.0.1"
+about = "WordprocessingML w:cols column count, spacing, and separator line."
+
+[[source]]
+id = "xsl-fo"
+title = "Extensible Stylesheet Language (XSL) Version 1.1 (W3C)"
+url = "https://www.w3.org/TR/xsl11/"
+about = "Page-master regions: region-body, region-before, region-after, region-start, and region-end."
+
+[[source]]
+id = "doclaynet"
+title = "DocLayNet Labeling Guide (IBM / DS4SD)"
+url = "https://raw.githubusercontent.com/DS4SD/DocLayNet/main/assets/DocLayNet_Labeling_Guide_Public.pdf"
+about = "11-class document page layout taxonomy (Title, Section-header, Text, Picture, Table, Caption, Footnote, Page-header, Page-footer, Formula, List-item)."
+
+[[source]]
+id = "claude-prompting"
+title = "Prompting best practices - Claude Platform Docs (Anthropic)"
+url = "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+about = "Affirmative instructions over negative prohibitions, clear deliverable specs, and diverse examples."
+
+[[source]]
+id = "openai-image-prompting"
+title = "Image prompting | OpenAI API"
+url = "https://developers.openai.com/api/docs/guides/image-prompting"
+about = "Artifact-spec prompting for page/slide layouts, explicit spacing, and deliverable framing."
+
+[[source]]
+id = "gemini-image-prompting"
+title = "Nano Banana image generation - Gemini API | Google AI Studio"
+url = "https://aistudio.google.com/docs/image-generation"
+about = "Semantic negative prompts (describe what is there rather than what to omit) and spatial layout specificity."
+
+[[source]]
+id = "flux2-prompting"
+title = "Prompting Guide - FLUX.2 [pro] & [max] (Black Forest Labs)"
+url = "https://docs.bfl.ai/guides/prompting_guide_flux2"
+about = "No negative prompts; describe desired clean state affirmatively, plus structured layout/typography cues."
