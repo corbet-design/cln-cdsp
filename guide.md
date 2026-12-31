@@ -8,7 +8,7 @@
 - **Brand (`cdsb`)**: names, logos, marks; `cdsp` owns where the letterhead zone sits on `first-page`.
 - **Tone (`cdst`)**: wording, language, voice. **Outlines (`cdso`)**: section sequence.
 - **Decks (`cdsd`)**: slides. **UI (`cdsu`)**: interactive app screens. **Web (`cdsw`)**: older-shape web design layouts (new page compositions belong here or in `cdsu`).
-- **Graphics (`cdsg`)**: charts, diagrams, icons. **Generators**: which rendering engine runs.
+- **Graphics (`cdsg`)**: charts, diagrams, icons. **Generators (`cgsp`, `cgsd`, `cgsr`)**: which rendering engine runs.
 
 ## 2. Where to start
 
@@ -61,7 +61,7 @@ Mixing builds a new entry (`from` names each parent and what was taken) rather t
 
 ## 7. Sample (invented)
 
-*Invented to show the shape. Never create folders under `entries/` or `shared/` without an approved review.*
+*Invented to show the shape. Never create folders under `entries/` or `shared/`; names belong to the project owner.*
 
 ```toml
 # entries/sample/entry.toml (invented example only)
@@ -101,4 +101,4 @@ paragraph-gap = 1
 
 This form adopts terms and structure from **W3C CSS Paged Media 3 / Multi-column 1 / Fragmentation 3** (`css-page-3`, `css-multicol-1`, `css-break-3`: `size`, `:left`/`:right`/`:first`/`:blank`, `bleed`, `column-*`, `break-before: recto|verso`), **W3C Latin Text Layout** (`dpub-latinreq`), **W3C XSL 1.1** (`xsl-fo`: page-master regions), **OASIS ODF 1.3** (`odf-1-3`: `style:page-layout-properties`, `mirrored`, `num-format`), **OOXML WordprocessingML** (`ooxml-*`: `pgSz`, `pgMar` + `gutter`, `cols`), **Typst** (`typst-page`, `typst-columns`, `typst-par`: `width`, `height`, `columns`, `numbering`), **LaTeX `geometry` & `titlesec`** (`bindingoffset`, `marginparsep`, `leftmargin`/`rightmargin`, `runin`), **DocLayNet** (`doclaynet`: page region roles), **DIN 5008** (`Form A`/`Form B` fold marks), **Butterick's Practical Typography**, **4 Types of Grids**, **PrintWiki**, **Tufte CSS**, and perception/craft research (`nng-hierarchy`, `figure-ground`, `wiki-whitespace`, `tschichold`, `canons`).
 
-**Where it departs and why:** uses plain reader-facing names (`sides = "facing"`, `margin-inner`/`margin-outer`, `page-numbering`, `binding-offset`) instead of XML or TeX identifiers (`style:page-usage`, `w:pgMar`, `BCOR`, `folio`); adds `essence` (`character`, `signature`, `never`) and `continuous` flow (absent from fixed-sheet office schemas); leaves out colour/type tokens (`cdsl`), prose tone (`cdst`), document order (`cdso`), micro-widow/orphan floors (generator defaults or `words.md`), and prepress marks or engines (generators).
+**Where it departs and why:** uses plain reader-facing names (`sides = "facing"`, `margin-inner`/`margin-outer`, `page-numbering`, `binding-offset`) instead of XML or TeX identifiers (`style:page-usage`, `w:pgMar`, `BCOR`, `folio`); adds `essence` (`character`, `signature`, `never`) and `continuous` flow (absent from fixed-sheet office schemas); leaves out colour/type tokens (`cdsl`), prose tone (`cdst`), document order (`cdso`), micro-widow/orphan floors (generator defaults or `words.md`), and prepress marks or engines (`cgsp`, `cgsd`, `cgsr`).

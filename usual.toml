@@ -1,0 +1,52 @@
+# What counts when no entry, no style and no word sets a field. An entry changes any of it.
+contract = 1
+
+[page]
+format = "a4"
+width = 210
+height = 297
+orientation = "portrait"
+sides = "single"
+margin-top = 20
+margin-bottom = 22
+margin-inner = 20
+margin-outer = 20
+
+grid-kind = "manuscript"
+columns = 1
+column-gap = 6
+column-rule = "none"
+measure = [52, 75]
+margin-column = "none"
+margin-column-width = 0
+margin-column-gap = 0
+baseline-grid = "locked"
+
+text-alignment = "left"
+paragraph-signal = "space"
+indent-size = 1.5
+paragraph-gap = 1
+hyphenation = "none"
+bottom-edge = "ragged"
+
+header-place = "outer"
+header-content = ["document-title"]
+header-rule = "hairline"
+footer-place = "outer"
+footer-content = ["page-number"]
+footer-rule = "none"
+page-numbering = "arabic"
+
+page-types = ["opener", "body"]
+section-start = "new-page"
+opener-sinkage = 14
+heading-placement = "inline-block"
+float-width = "span-all"
+notes-placement = "footnote"
+binding-offset = 0
+bleed = 0
+fold-marks = "none"
+
+# A divider in running text is a fine line.
+[graphic]
+stroke-width = 1
